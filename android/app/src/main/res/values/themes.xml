@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A popup in a transparent window. Light is the default; the dark theme is chosen in the
+         app. Nothing behind it is dimmed: that would misrepresent the
+         brightness being set. -->
+    <style name="Theme.Luminance" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#3584E4</item>
+        <item name="android:colorPrimary">#3584E4</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Light icons: the strips under the bars are dark in both themes (PopupLayout). -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="cardColor">@color/card_light</item>
+        <item name="popupColor">@color/background_light</item>
+    </style>
+    <style name="Theme.Luminance.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#3584E4</item>
+        <item name="android:colorPrimary">#3584E4</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Light icons: the strips under the bars are dark in both themes (PopupLayout). -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="cardColor">@color/card_dark</item>
+        <item name="popupColor">@color/background_dark</item>
+    </style>
+    <attr name="cardColor" format="color" />
+    <attr name="popupColor" format="color" />
+    <color name="background_light">#FAFAFA</color>
+    <color name="card_light">#FFFFFF</color>
+    <color name="background_dark">#242424</color>
+    <color name="card_dark">#363636</color>
+</resources>
