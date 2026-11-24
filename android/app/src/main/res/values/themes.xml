@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light is the default; the dark theme is chosen in the app. -->
+    <style name="Theme.Luminance" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#3584E4</item>
+        <item name="android:colorPrimary">#3584E4</item>
+        <item name="android:statusBarColor">#EBEBEB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="cardColor">@color/card_light</item>
+    </style>
+    <style name="Theme.Luminance.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#3584E4</item>
+        <item name="android:colorPrimary">#3584E4</item>
+        <item name="android:statusBarColor">#303030</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="cardColor">@color/card_dark</item>
+    </style>
+    <attr name="cardColor" format="color" />
+    <color name="background_light">#FAFAFA</color>
+    <color name="card_light">#FFFFFF</color>
+    <color name="background_dark">#242424</color>
+    <color name="card_dark">#363636</color>
+</resources>

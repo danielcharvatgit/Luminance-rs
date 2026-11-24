@@ -1,0 +1,22 @@
+# The Rust core of the Android app: the slider-level mapping and dim-floor
+# rules of the desktop app (../../src/levels.rs, shared as is), exported to
+# Kotlin through JNI. No dependencies, so it builds offline anywhere.
+[package]
+name = "luminance-android"
+version = "3.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "luminance_android"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

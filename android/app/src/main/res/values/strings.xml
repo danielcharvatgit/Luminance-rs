@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Luminance</string>
+    <string name="screen">Screen</string>
+    <string name="screen_kind">Built-in display</string>
+    <string name="brightness">Brightness</string>
+    <string name="extra_dimming">Extra dimming below minimum</string>
+    <string name="darkest_level">Darkest level</string>
+    <string name="dark_theme">Dark theme</string>
+    <string name="permissions">Permissions info</string>
+    <string name="write_settings_needed">Luminance needs permission to change the system brightness. Without it only this window is dimmed.</string>
+    <string name="grant_write_settings">Allow changing brightness</string>
+    <string name="overlay_needed">Dimming below the minimum uses a click-through overlay, which needs permission to display over other apps.</string>
+    <string name="grant_overlay">Allow screen overlay</string>
+    <string name="dimmed">dimmed</string>
+    <string name="notification_channel">Screen dimming</string>
+    <string name="notification_title">Screen dimmed below minimum</string>
+    <string name="notification_text">Open Luminance to change or end dimming.</string>
+    <string name="about">Luminance %1$s · GNU General Public License, version 3 or later</string>
+</resources>

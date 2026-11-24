@@ -1,0 +1,32 @@
+[package]
+name = "luminance-rs"
+version = "3.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Control brightness of built-in and external (DDC/CI) displays, with software dimming below the hardware minimum"
+rust-version = "1.95"
+
+[[bin]]
+name = "luminance-rs"
+path = "src/main.rs"
+
+[dependencies]
+# The window. glow (OpenGL) keeps the dependency tree smaller than wgpu.
+eframe = { version = "0.38", default-features = false, features = ["clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
+# Only for the icon glyphs (monitor, sun, menu, ...) of the bundled emoji fonts.
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# GLib/GIO only on Linux: main loop of the core thread, D-Bus service and
+# client, systemd-logind, UPower and Mutter/Muffin. Windows and macOS use the
+# small runtime in src/runtime.rs instead.
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "0.22"
+gio = "0.22"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

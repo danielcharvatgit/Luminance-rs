@@ -1,0 +1,51 @@
+# Builds the macOS app (universal: Apple silicon + Intel) and its .pkg
+# installer with `build.py macos`. Linking and packaging need macOS, so this
+# is the place where the macOS build is made and checked.
+name: macOS
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust targets
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          rustup component add clippy
+
+      - name: Icon renderer
+        run: brew install librsvg
+
+      - name: Lint and test
+        run: |
+          # vendor/ is not in git, but .cargo/config.toml points cargo at it.
+          cargo vendor --locked --versioned-dirs vendor > .cargo/config.toml
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
+      - name: Build app and installer
+        run: python3 build.py --yes macos
+
+      - name: Check the bundle
+        run: |
+          plutil -lint dist/macos/Luminance.app/Contents/Info.plist
+          lipo -archs dist/macos/Luminance.app/Contents/MacOS/luminance-rs
+          codesign --verify --verbose dist/macos/Luminance.app
+          pkgutil --expand-full dist/macos/Luminance-*.pkg target/pkg-expanded
+          test -x target/pkg-expanded/Luminance-app.pkg/Payload/Luminance.app/Contents/MacOS/luminance-rs
+          dist/macos/Luminance.app/Contents/MacOS/luminance-rs --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luminance-macOS
+          path: dist/macos/Luminance-*.pkg
