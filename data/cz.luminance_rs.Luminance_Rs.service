@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=cz.luminance_rs.Luminance_Rs
+Exec=/app/bin/luminance-rs --gapplication-service

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>cz.luminance_rs.Luminance_Rs</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Luminance Rust</name>
+  <developer id="cz.luminance_rs">
+    <name>Luminance Rust contributors</name>
+  </developer>
+  <summary>Control brightness of displays</summary>
+  <description>
+    <p>A Rust port of Luminance: control the brightness of built-in and external displays (DDC/CI), with optional software dimming below the hardware minimum.</p>
+    <ul>
+      <li>Built-in panels through systemd-logind, no udev rules required</li>
+      <li>External monitors through DDC/CI, including contrast</li>
+      <li>Extra dimming below the minimum on GNOME, Cinnamon, KDE Plasma, Hyprland and other wlroots compositors</li>
+      <li>Command line and D-Bus interface for hotkeys</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">cz.luminance_rs.Luminance_Rs.desktop</launchable>
+  <url type="vcs-browser">https://github.com/sidevesh/Luminance</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <provides>
+    <id>io.github.luminance_rs.Luminance</id>
+  </provides>
+  <releases>
+    <release version="3.0.2" date="2026-12-30">
+      <description>
+        <p>The app is now called Luminance Rust (luminance-rs); its application ID and D-Bus name are cz.luminance_rs.Luminance_Rs.</p>
+        <ul>
+          <li>One press on a slider changes it by at most 30 points; dragging the handle still reaches the whole range.</li>
+          <li>The left/right arrow keys go to even values.</li>
+          <li>Submenus follow the selected element, open on hover only next to their arrow, stay open while the pointer moves to them, and menus close by themselves when they are left.</li>
+          <li>Pressing a menu entry like "Darkest Level" again rolls its submenu in; the submenu no longer slips under the menu.</li>
+          <li>The notice about missing access to external monitors is shown only once.</li>
+          <li>About and --version show the kind of package and its name.</li>
+          <li>Contrast controls are hidden by default.</li>
+          <li>Flatpak: the freedesktop.org 26.08 runtime replaces the unsupported GNOME 49 one.</li>
+          <li>Android: the area of the slider that reacts to touch is larger.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.1" date="2026-12-17">
+      <description>
+        <p>Fixes:</p>
+        <ul>
+          <li>The left/right arrow keys change only the primary display (all displays while their brightness is linked).</li>
+          <li>The window title no longer slides under the menu button in a narrow window.</li>
+          <li>Checkboxes have a clearly visible border.</li>
+          <li>The restore button no longer looks like the close button.</li>
+          <li>"Darkest Level" is explained and disabled while extra dimming is off.</li>
+          <li>Android: the brightness slider is easier to touch; "Darkest level" is explained and disabled while extra dimming is off.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-11-24">
+      <description><p>Luminance-rs 3.0.0.</p></description>
+    </release>
+    <release version="2.1.0" date="2026-11-24">
+      <description><p>Windows support (installer and portable build) and a Debian package.</p></description>
+    </release>
+    <release version="2.0.0" date="2026-10-29">
+      <description><p>Rewrite in Rust with software dimming and Flatpak-friendly permissions.</p></description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,14 @@
+# These run in Linux containers, also when the repository is checked out on
+# Windows (build.py), where git would otherwise turn their line ends into CRLF.
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+packaging/arch/* text eol=lf
+packaging/deb/* text eol=lf
+data/*.desktop text eol=lf
+data/*.service text eol=lf
+data/*.xml text eol=lf
+Cargo.toml text eol=lf
+Cargo.lock text eol=lf
+*.rgba binary

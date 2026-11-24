@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Luminance Rust
+Comment=Control brightness of displays, including external DDC/CI monitors, and dim below the hardware minimum
+Icon=cz.luminance_rs.Luminance_Rs
+Exec=luminance-rs
+Terminal=false
+Type=Application
+Keywords=Luminance;Brightness;Display;Monitor;Screen;Backlight;Dim;DDC;
+Categories=Utility;Settings;HardwareSettings;
+StartupNotify=true
